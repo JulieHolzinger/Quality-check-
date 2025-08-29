@@ -1,0 +1,30 @@
+paths:
+  data_dir: "data"
+  spectra_dir: "data"         # Base directory for both UV and MS
+  uv_subdir: "uv"
+  ms_subdir: "ms"
+  uv_pattern: "uv/{well_id}(PDA-Ch1).CDF"
+  ms_pattern: "ms/{well_id}.mzML"
+  excel_file: "peptides.xlsx"
+
+peak_detection:
+  uv:
+    min_prominence: 0.1
+    min_height: 0.05
+    min_width_sec: 0.05
+    rt_range_minutes: [0, 6.5]
+    smoothing_enable: true
+    smoothing_window_points: 9
+    smoothing_poly_order: 2
+    baseline_enable: true
+    baseline_lambda: 100000.0
+    baseline_p: 0.001
+    subtract_blank: false
+    integration_method: "simpson"
+    interp_factor: 18
+  ms:
+    min_height: 1000000000000
+    top_n_peaks: 10
+    min_mz_diff: 0.01
+    mz_tolerance: 0.5
+    rt_search_window_ms: 0.05
